@@ -1,6 +1,13 @@
 node_modules
 .next
 .git
+.github
+.gitignore
+Jenkinsfile
 Dockerfile
 .dockerignore
-npm-debug.log
+README.md
+QUICKSTART.md
+npm-debug.log*
+.env*
+coverage
