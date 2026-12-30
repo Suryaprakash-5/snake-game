@@ -52,12 +52,36 @@ const restartBtn = document.getElementById('restartBtn');
 const effectsContainer = document.getElementById('effectsContainer');
 const particlesContainer = document.getElementById('particles');
 
-// Initialize Canvas
-canvas.width = CONFIG.canvas.width;
-canvas.height = CONFIG.canvas.height;
+// Initialize Canvas with responsive sizing
+function initCanvas() {
+    const maxWidth = Math.min(window.innerWidth - 40, CONFIG.canvas.width);
+    const maxHeight = Math.min(window.innerHeight - 200, CONFIG.canvas.height);
+    
+    // Maintain aspect ratio
+    const aspectRatio = CONFIG.canvas.width / CONFIG.canvas.height;
+    
+    if (maxWidth / maxHeight > aspectRatio) {
+        canvas.height = maxHeight;
+        canvas.width = maxHeight * aspectRatio;
+    } else {
+        canvas.width = maxWidth;
+        canvas.height = maxWidth / aspectRatio;
+    }
+}
+
+// Handle window resize
+window.addEventListener('resize', () => {
+    if (!gameState.isRunning) {
+        initCanvas();
+        drawGrid();
+    }
+});
 
 // Initialize Game
 function init() {
+    // Initialize canvas size
+    initCanvas();
+    
     // Load high score from localStorage
     gameState.highScore = parseInt(localStorage.getItem('snakeHighScore')) || 0;
     highScoreElement.textContent = gameState.highScore;
@@ -236,8 +260,8 @@ function gameLoop() {
     head.y += gameState.direction.y;
     
     // Check wall collision
-    if (head.x < 0 || head.x >= CONFIG.canvas.width / CONFIG.canvas.gridSize ||
-        head.y < 0 || head.y >= CONFIG.canvas.height / CONFIG.canvas.gridSize) {
+    if (head.x < 0 || head.x >= Math.floor(canvas.width / CONFIG.canvas.gridSize) ||
+        head.y < 0 || head.y >= Math.floor(canvas.height / CONFIG.canvas.gridSize)) {
         gameOver();
         return;
     }
@@ -265,8 +289,8 @@ function gameLoop() {
 
 // Spawn Food
 function spawnFood() {
-    const gridWidth = CONFIG.canvas.width / CONFIG.canvas.gridSize;
-    const gridHeight = CONFIG.canvas.height / CONFIG.canvas.gridSize;
+    const gridWidth = Math.floor(canvas.width / CONFIG.canvas.gridSize);
+    const gridHeight = Math.floor(canvas.height / CONFIG.canvas.gridSize);
     
     do {
         gameState.food.x = Math.floor(Math.random() * gridWidth);
