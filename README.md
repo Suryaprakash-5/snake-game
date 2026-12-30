@@ -1,183 +1,136 @@
-# 🐍 Snake Game - Built with Next.js
+# Realistic Snake Game
 
-A beautiful, modern, and fully playable snake game built with **Next.js**, **React**, and **CSS**. Features an attractive neon UI/UX design with smooth animations and responsive gameplay.
+A modern, visually stunning Snake game built with HTML5 Canvas, JavaScript, and advanced CSS animations.
 
-## 🎮 Features
+## Features
 
-- **Beautiful Neon Design**: Modern gradient backgrounds with glassmorphic UI elements
-- **Smooth Gameplay**: Responsive controls with keyboard input (Arrow Keys or WASD)
-- **Score Tracking**: Real-time score display with persistent high score (stored in localStorage)
-- **Progressive Difficulty**: Game speeds up as you score more points
-- **Responsive Design**: Works perfectly on desktop and mobile devices
-- **Game States**: Start screen, playing state, and game over screen
-- **Smooth Animations**: Pulsing food animation and smooth snake movement
-- **High Score Persistence**: Your best score is saved between sessions
+### Visual Effects
+- 🌟 Animated floating background particles
+- ✨ Glowing, pulsing game canvas with dynamic shadows
+- 🐍 Realistic snake with gradient coloring and animated eyes
+- 🍎 Pulsing food with radial gradient glow effects
+- 💥 Particle explosion effects when eating food
+- 📊 Animated score popups
+- 🎯 Level-up screen transitions with rotation effects
+- 💀 Game over screen with shake animation
 
-## 🎯 Game Controls
+### Gameplay
+- 🎮 Multiple control options:
+  - Arrow Keys
+  - WASD keys
+  - Touch/Swipe for mobile devices
+- 📈 Progressive difficulty system
+- 🏆 High score tracking (persistent with localStorage)
+- ⏸️ Pause functionality (P key)
+- 📊 Real-time score and level display
+- 🎚️ Speed increases every level
 
-- **Arrow Keys** or **WASD**: Move the snake
-  - `↑` or `W` - Move Up
-  - `↓` or `S` - Move Down
-  - `←` or `A` - Move Left
-  - `→` or `D` - Move Right
-- **SPACE**: Start game or restart after game over
-- **Click Buttons**: Use on-screen buttons for game controls
+### Technical Highlights
+- Pure vanilla JavaScript (no frameworks)
+- HTML5 Canvas rendering
+- Advanced CSS animations and keyframes
+- Glassmorphism UI effects
+- Responsive design for mobile and desktop
+- Smooth 60 FPS gameplay
 
-## 🚀 Getting Started
+## How to Play
 
-### Prerequisites
+1. Open `index.html` in a web browser
+2. Press **SPACE** or tap the screen to start
+3. Control the snake:
+   - **Desktop**: Arrow Keys or WASD
+   - **Mobile**: Swipe in the direction you want to move
+4. Eat the red food to grow and score points
+5. Press **P** to pause/resume
+6. Avoid hitting walls or your own tail!
 
-- Node.js (v16 or higher)
-- npm or yarn
+## Scoring
 
-### Installation
+- Each food: **+10 points**
+- Level up every **50 points**
+- Speed increases with each level
+- High score is saved automatically
 
-1. Navigate to the project directory:
+## Installation
 
-```bash
-cd snacke_game
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-# or
-yarn install
-```
-
-### Development
-
-Run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-```
-
-Open your browser and navigate to [http://localhost:3000](http://localhost:3000)
-
-### Production Build
-
-Build the project:
+No installation required! Simply:
 
 ```bash
-npm run build
-# or
-yarn build
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/snake-game.git
+
+# Open the game
+cd snake-game
+# Then open index.html in your browser
 ```
 
-Start the production server:
+Or try it live: [Demo Link](#) (Add your GitHub Pages link here)
 
-```bash
-npm run start
-# or
-yarn start
+## Browser Compatibility
+
+Works best on modern browsers:
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+## Screenshots
+
+![Game Start Screen](screenshots/start.png)
+![Gameplay](screenshots/gameplay.png)
+![Game Over](screenshots/gameover.png)
+
+## Development
+
+The project structure:
+```
+snake-game/
+├── index.html      # Main HTML file
+├── style.css       # All CSS animations and styling
+├── script.js       # Game logic and canvas rendering
+└── README.md       # This file
 ```
 
-## 📁 Project Structure
+## Customization
 
-```
-snacke_game/
-├── app/
-│   ├── layout.tsx           # Root layout with metadata
-│   ├── page.js              # Home page component
-│   └── globals.css          # Global styles
-├── components/
-│   ├── SnakeGame.tsx        # Main game logic component
-│   └── SnakeGame.module.css # Game styling
-├── package.json             # Dependencies and scripts
-├── tsconfig.json           # TypeScript configuration
-├── tailwind.config.js      # Tailwind CSS configuration
-├── postcss.config.js       # PostCSS configuration
-└── README.md               # This file
-```
+You can easily customize the game by modifying the `CONFIG` object in `script.js`:
 
-## 🛠 Technologies Used
-
-- **Next.js 14**: React framework for production
-- **React 18**: JavaScript library for UI components
-- **TypeScript**: Type-safe JavaScript
-- **CSS Modules**: Scoped component styling
-- **Tailwind CSS**: Utility-first CSS framework
-- **localStorage API**: For high score persistence
-
-## 🎮 How to Play
-
-1. **Start the Game**: Press SPACE or click the "Start Game" button
-2. **Move the Snake**: Use Arrow Keys or WASD to control the snake
-3. **Eat Food**: Guide the snake to the apple (🍎) to eat it
-4. **Grow Longer**: Each food eaten makes the snake longer and increases your score
-5. **Avoid Yourself**: Don't let the snake collide with its own body
-6. **Game Over**: When collision occurs, the game ends and displays your score
-7. **Beat Your Record**: Try to get a higher score than your previous best!
-
-## 🎨 Design Features
-
-- **Neon Gradient Background**: Beautiful purple-to-indigo gradient
-- **Glassmorphic UI**: Modern frosted glass effect on UI elements
-- **Smooth Animations**:
-  - Fade-in animation on page load
-  - Pulsing food animation
-  - Smooth button transitions
-- **Responsive Layout**: Adapts to different screen sizes
-- **Visual Feedback**: Glowing effects on snake head and UI elements
-
-## 🔧 Customization
-
-### Change Game Speed
-
-Edit the `INITIAL_SPEED` constant in [components/SnakeGame.tsx](components/SnakeGame.tsx#L14):
-
-```typescript
-const INITIAL_SPEED = 150; // milliseconds
+```javascript
+const CONFIG = {
+    canvas: {
+        width: 800,        // Canvas width
+        height: 600,       // Canvas height
+        gridSize: 20       // Size of each grid cell
+    },
+    game: {
+        initialSpeed: 150,     // Starting speed (ms)
+        speedIncrease: 10,     // Speed increase per level
+        levelUpScore: 50       // Points needed for level up
+    }
+};
 ```
 
-### Change Grid Size
+## Contributing
 
-Modify the grid constants in [components/SnakeGame.tsx](components/SnakeGame.tsx#L9-L10):
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new features
+- Submit pull requests
 
-```typescript
-const GRID_WIDTH = 20; // number of cells horizontally
-const GRID_HEIGHT = 20; // number of cells vertically
-```
+## License
 
-### Change Cell Size
+MIT License - feel free to use this project for learning or personal use.
 
-Adjust the `CELL_SIZE` constant in [components/SnakeGame.tsx](components/SnakeGame.tsx#L11):
+## Author
 
-```typescript
-const CELL_SIZE = 30; // pixels
-```
+Created with ❤️ by [Your Name]
 
-### Customize Colors
+## Acknowledgments
 
-Edit the CSS variables in [components/SnakeGame.module.css](components/SnakeGame.module.css) to change colors and gradients.
+- Inspired by the classic Nokia Snake game
+- Built with modern web technologies
+- Thanks to the web development community
 
-## 📊 Game Mechanics
+---
 
-- **Starting Snake**: 1 segment at position (10, 10)
-- **Grid Size**: 20x20 cells
-- **Scoring**: 10 points per food eaten
-- **Speed Increase**: Game speed increases every 100 points
-- **Minimum Speed**: Game won't go faster than 50ms between moves
-- **Wrapping**: Snake wraps around edges (exits left, enters right, etc.)
-
-## 🐛 Known Limitations
-
-- Snake cannot move directly backwards (e.g., if moving right, pressing left is ignored)
-- Food spawns on empty cells only (never on snake body)
-- Single player mode only
-
-## 📝 License
-
-This project is open source and available under the MIT License.
-
-## 🤝 Contributing
-
-Feel free to fork this project and submit pull requests with improvements!
-
-## 🎉 Enjoy Playing!
-
-Have fun playing the Snake Game! Challenge yourself to beat your high score! 🐍✨
+⭐ Star this repo if you enjoyed the game!
