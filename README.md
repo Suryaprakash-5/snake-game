@@ -1,4 +1,4 @@
-# Realistic Snake Game
+Snake Game
 
 A modern, visually stunning Snake game built with HTML5 Canvas, JavaScript, and advanced CSS animations.
 
